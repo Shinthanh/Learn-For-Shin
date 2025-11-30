@@ -1,0 +1,187 @@
+.game-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+}
+
+.game-wrapper {
+    width: 100%;
+    max-width: 480px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--color-text);
+}
+
+.back-link svg {
+    margin-right: 0.5rem;
+}
+
+.game-card {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    color: var(--color-text-light);
+    font-weight: 700;
+}
+
+.score-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.streak-badge {
+    font-size: 0.875rem;
+    background-color: #ffedd5;
+    color: #c2410c;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+}
+
+.problem-display {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.operator {
+    color: var(--color-primary);
+}
+
+.answer-box {
+    width: 6rem;
+    height: 6rem;
+    background-color: var(--color-background);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px dashed #cbd5e1;
+    color: var(--color-primary);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.option-btn {
+    background-color: var(--color-background);
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background-color: #f1f5f9;
+}
+
+.option-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.option-correct {
+    background-color: var(--color-success) !important;
+    color: white !important;
+    border-color: var(--color-success) !important;
+    transform: scale(1.05);
+}
+
+.option-wrong {
+    background-color: var(--color-error) !important;
+    color: white !important;
+    border-color: var(--color-error) !important;
+    animation: shake 0.5s;
+}
+
+.feedback-msg {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-top: 1rem;
+    min-height: 2rem;
+}
+
+.feedback-correct {
+    color: var(--color-success);
+    animation: bounce 0.5s;
+}
+
+.feedback-wrong {
+    color: var(--color-error);
+    animation: shake 0.5s;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.options-comparison {
+    grid-template-columns: repeat(3, 1fr) !important;
+}
+
+.options-comparison .option-btn {
+    font-size: 3rem;
+    padding: 1rem;
+}
